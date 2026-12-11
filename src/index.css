@@ -44,6 +44,14 @@ html {
   font-size: 90%;
 }
 
+/* Keep the desktop composition at the intended 90% visual scale at normal browser zoom. */
+@media (min-width: 1024px) {
+  #root {
+    zoom: 0.9;
+    width: 111.111111%;
+  }
+}
+
 body {
   margin: 0;
   padding: 0;
