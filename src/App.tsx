@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import Lenis from "lenis";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -14,14 +15,103 @@ import Skills from "./components/Skills";
 import CurrentlyExploring from "./components/CurrentlyExploring";
 import Contact from "./components/Contact";
 import { ArrowUp, Code2, LucideIcon } from "lucide-react";
+import { ShaderGradient, ShaderGradientCanvas } from "@shadergradient/react";
 
 export default function App() {
+  const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    let rafId: number;
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
   const handleScrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    lenisRef.current?.scrollTo(0, { duration: 1.4 });
   };
 
   return (
     <div className="relative min-h-screen bg-[#0C0C0C] font-sans antialiased selection:bg-indigo-500 selection:text-white text-[#D7E2EA]">
+      {/* ===== FIXED GLOBAL GRADIENT BACKGROUND ===== */}
+      {/* Renders once, sits behind the entire page — no section boundaries */}
+      <div
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: "none",
+        }}
+      >
+        <ShaderGradientCanvas
+          style={{ width: "100%", height: "100%" }}
+          pointerEvents="none"
+        >
+          <ShaderGradient
+            animate="on"
+            axesHelper="off"
+            bgColor1="#000000"
+            bgColor2="#000000"
+            brightness={1.1}
+            cAzimuthAngle={180}
+            cDistance={3.9}
+            cPolarAngle={115}
+            cameraZoom={1}
+            color1="#5606ff"
+            color2="#fe8989"
+            color3="#000000"
+            destination="onCanvas"
+            embedMode="off"
+            envPreset="city"
+            fov={45}
+            grain="off"
+            lightType="3d"
+            pixelDensity={1}
+            positionX={-0.5}
+            positionY={0.1}
+            positionZ={0}
+            range="disabled"
+            rangeEnd={40}
+            rangeStart={0}
+            reflection={0.1}
+            rotationX={0}
+            rotationY={0}
+            rotationZ={235}
+            shader="defaults"
+            type="waterPlane"
+            uAmplitude={0}
+            uDensity={1.1}
+            uFrequency={5.5}
+            uSpeed={0.1}
+            uStrength={2.4}
+            uTime={0.2}
+            wireframe={false}
+          />
+        </ShaderGradientCanvas>
+        {/* Page-level vertical fade: gradient visible at top, fades to #0C0C0C by ~200vh */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(to bottom, transparent 0%, transparent 40%, rgba(12,12,12,0.6) 70%, #0C0C0C 100%)",
+          }}
+        />
+      </div>
       {/* Floating Header */}
       <Navbar />
 

@@ -45,9 +45,9 @@ export default function About() {
     <section
       ref={containerRef}
       id="about"
-      className="relative min-h-screen bg-[#0C0C0C] flex flex-col justify-center py-32 px-6 md:px-12 overflow-hidden border-b border-white/5"
+      className="relative min-h-screen flex flex-col justify-center py-32 px-6 md:px-12 overflow-hidden border-b border-white/5"
     >
-      {/* Background glow flares */}
+      {/* Background ambient flares */}
       <div className="absolute top-1/2 left-3/4 -translate-y-1/2 w-[40vw] h-[40vw] rounded-full bg-indigo-500/5 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-10 w-[30vh] h-[30vh] rounded-full bg-purple-500/3 blur-[100px] pointer-events-none" />
 

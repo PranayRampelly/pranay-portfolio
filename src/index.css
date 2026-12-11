@@ -3,10 +3,16 @@
 
 @theme {
   --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Outfit", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   
   --color-dark-bg: #0C0C0C;
   --color-primary-text: #D7E2EA;
+}
+
+/* Heading Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
 }
 
 /* Fluid Typography Utility */
@@ -43,4 +49,19 @@ body {
   padding: 0;
   background-color: #0C0C0C;
   overflow-x: hidden;
+}
+
+
+/* ── Perspective helper ── */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* ── Marquee keyframe ── */
+@keyframes marquee-scroll {
+  from { transform: translateX(0%); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
 }

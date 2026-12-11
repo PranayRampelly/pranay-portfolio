@@ -7,6 +7,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, AppWindow, Sparkles, CheckCircle2, ShieldCheck, Dumbbell, CalendarRange, Scale } from "lucide-react";
 import { Project } from "../types";
+import IronHavenCard from "./IronHavenCard";
 
 interface ProjectCardProps {
   key?: string | number;
@@ -190,13 +191,20 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
   return (
     <>
-      <div
-        style={{
-          zIndex: index + 10,
-        }}
-        className="sticky top-[100px] md:top-[120px] lg:top-[140px] w-full min-h-[480px] md:min-h-[550px] bg-[#121212] border border-white/5 rounded-[2.5rem] p-6 md:p-10 lg:p-12 shadow-[0_30px_100px_rgba(0,0,0,0.8)] flex flex-col lg:flex-row justify-between gap-8 mb-12 group transition-all duration-500 hover:border-white/15"
-        id={`project-card-${project.id}`}
-      >
+      {project.id === "project-01" ? (
+        <IronHavenCard
+          project={project}
+          index={index}
+          onOpenDetails={() => setShowDetailsModal(true)}
+        />
+      ) : (
+        <div
+          style={{
+            zIndex: index + 10,
+          }}
+          className="sticky top-[100px] md:top-[120px] lg:top-[140px] w-full min-h-[480px] md:min-h-[550px] bg-[#121212] border border-white/5 rounded-[2.5rem] p-6 md:p-10 lg:p-12 shadow-[0_30px_100px_rgba(0,0,0,0.8)] flex flex-col lg:flex-row justify-between gap-8 mb-12 group transition-all duration-500 hover:border-white/15"
+          id={`project-card-${project.id}`}
+        >
         {/* Project Technical Meta (Left) */}
         <div className="flex flex-col justify-between lg:w-5/12 gap-8 relative z-10">
           <div>
@@ -300,7 +308,8 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      )}
 
       {/* View Details Custom Overlay Modal */}
       <AnimatePresence>
