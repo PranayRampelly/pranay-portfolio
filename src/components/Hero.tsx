@@ -120,7 +120,7 @@ export default function Hero() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative min-h-screen overflow-x-clip flex flex-col select-none"
+      className="relative min-h-[100svh] overflow-x-clip flex flex-col select-none"
     >
       {/* ── Radial spotlight that follows cursor ────────────── */}
       <motion.div
@@ -200,31 +200,8 @@ export default function Hero() {
           />
         </motion.div>
 
-        {/* ── Status bar ──────────────────────────────────────── */}
-        <div className="w-full px-6 md:px-14 pt-24 pb-0 flex justify-between items-center relative z-20 pointer-events-none">
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-            className="flex items-center gap-2 text-[10px] font-mono tracking-widest text-neutral-500 uppercase"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            Available for Projects — 2026
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="hidden sm:flex items-center gap-6 text-[10px] font-mono tracking-widest text-neutral-600 uppercase"
-          >
-            <span>Based in India</span>
-            <span className="w-px h-3 bg-white/10" />
-            <span>Open to Remote</span>
-          </motion.div>
-        </div>
+        {/* Header breathing room without the extra status labels. */}
+        <div aria-hidden="true" className="h-[7rem] w-full shrink-0" />
 
         {/* ── Giant hero headline ─────────────────────────────── */}
         <div className="flex-1 flex flex-col justify-center px-6 md:px-14 pt-4 pb-2">
@@ -255,7 +232,7 @@ export default function Hero() {
                   <h1
                     id="hero-name-pranay"
                     className="font-black leading-[0.88] tracking-[-0.04em] text-[#D7E2EA]"
-                    style={{ fontSize: "clamp(72px, 12vw, 160px)" }}
+                    style={{ fontSize: "clamp(52px, 9.5vw, 132px)" }}
                   >
                     PRANAY
                   </h1>
@@ -273,7 +250,7 @@ export default function Hero() {
                     id="hero-name-rampelly"
                     className="font-black leading-[0.88] tracking-[-0.04em] text-[#D7E2EA]"
                     style={{
-                      fontSize: "clamp(72px, 12vw, 160px)",
+                      fontSize: "clamp(52px, 9.5vw, 132px)",
                     }}
                   >
                     RAMPELLY
@@ -344,13 +321,8 @@ export default function Hero() {
               </motion.div>
             </div>
 
-            {/* Right: Spacer + interaction cue for full-hero Lanyard */}
-            <div className="hidden lg:flex relative h-[460px] xl:h-[500px] items-end justify-center pb-2 pointer-events-none">
-              <div className="flex items-center gap-2 text-[10px] font-mono tracking-[0.22em] text-neutral-400/75 uppercase whitespace-nowrap">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-400/80 animate-pulse" />
-                <span>Drag anywhere across screen &bull; Click to flip</span>
-              </div>
-            </div>
+            {/* Right-side spacer keeps the hero grid aligned with the lanyard. */}
+            <div aria-hidden="true" className="hidden lg:block relative h-[460px] xl:h-[500px] pointer-events-none" />
           </div>
 
           {/* ── Stats row ───────────────────────────────────────── */}

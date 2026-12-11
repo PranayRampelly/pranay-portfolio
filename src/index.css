@@ -50,6 +50,10 @@ html {
     zoom: 0.9;
     width: 111.111111%;
   }
+
+  #hero {
+    min-height: 111.111svh;
+  }
 }
 
 body {
